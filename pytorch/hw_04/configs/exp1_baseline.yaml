@@ -1,0 +1,27 @@
+# Эксперимент 1. Отправная точка: ResNet-34, 256 px, только BCE, из аугментаций один отражение по горизонтали.
+name: exp1_baseline
+seed: 42
+data:
+  size: 256              # сторона входа модели, кратна 32
+  levels: [1, 128, 255]  # пороги по значению маски: по выходному каналу на каждый
+  main_level: 255        # по условию птица — это значение 255; по этому уровню выбирается чекпойнт
+  num_workers: 10
+aug:
+  hflip: true
+  crop_scale: null       # null — просто Resize без случайной обрезки
+  color_jitter: 0.0
+  rotate: 0
+model:
+  encoder: resnet34
+  pretrained: true
+  decoder_channels: [256, 128, 64, 32, 16]
+loss:
+  dice_weight: 0.0
+train:
+  epochs: 8
+  batch_size: 32
+  lr: 3.0e-4
+  encoder_lr_mult: 0.3   # энкодер предобучен, поэтому его шаг меньше
+  weight_decay: 1.0e-4
+  warmup_epochs: 1
+  amp: true

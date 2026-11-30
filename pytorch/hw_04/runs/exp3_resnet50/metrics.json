@@ -1,0 +1,6 @@
+{
+  "name": "exp3_resnet50",
+  "best_val_iou": 0.84079490870397,
+  "best_epoch": 13,
+  "epochs": 13
+}

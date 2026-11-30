@@ -1,0 +1,27 @@
+# Эксперимент 2. К базе добавлены Dice в функции потерь, сильные аугментации и вход 352 px.
+name: exp2_dice_aug
+seed: 42
+data:
+  size: 352
+  levels: [1, 128, 255]
+  main_level: 255
+  num_workers: 10
+aug:
+  hflip: true
+  crop_scale: [0.5, 1.0]  # случайная обрезка: доля площади исходной картинки
+  color_jitter: 0.3
+  rotate: 15
+model:
+  encoder: resnet34
+  pretrained: true
+  decoder_channels: [256, 128, 64, 32, 16]
+loss:
+  dice_weight: 1.0
+train:
+  epochs: 15
+  batch_size: 32
+  lr: 3.0e-4
+  encoder_lr_mult: 0.3
+  weight_decay: 1.0e-4
+  warmup_epochs: 1
+  amp: true

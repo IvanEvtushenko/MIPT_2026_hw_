@@ -1,0 +1,6 @@
+{
+  "name": "exp1_baseline",
+  "best_val_iou": 0.8231179161734546,
+  "best_epoch": 6,
+  "epochs": 8
+}
