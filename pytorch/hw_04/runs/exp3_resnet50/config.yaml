@@ -1,0 +1,41 @@
+name: exp3_resnet50
+seed: 42
+data:
+  size: 384
+  levels:
+  - 1
+  - 128
+  - 204
+  - 255
+  main_level: 255
+  num_workers: 10
+  predict_levels:
+  - 204
+  - 255
+aug:
+  hflip: true
+  crop_scale:
+  - 0.5
+  - 1.0
+  color_jitter: 0.3
+  rotate: 15
+model:
+  encoder: resnet50
+  pretrained: true
+  decoder_channels:
+  - 256
+  - 128
+  - 64
+  - 32
+  - 16
+loss:
+  dice_weight: 1.0
+  skip_missing_levels: true
+train:
+  epochs: 13
+  batch_size: 16
+  lr: 0.0003
+  encoder_lr_mult: 0.3
+  weight_decay: 0.0001
+  warmup_epochs: 1
+  amp: true

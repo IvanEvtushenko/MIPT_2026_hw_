@@ -1,0 +1,20 @@
+{
+  "device": "NVIDIA GeForce RTX 3060",
+  "torch": "2.11.0+cu130",
+  "weights": "runs/exp3_resnet50/best.pt",
+  "input_size": 384,
+  "timing_images": 512,
+  "batch_size": 8,
+  "repeats": 5,
+  "iou_images": 1406,
+  "pytorch_fp32": {
+    "ms_per_image": 9.50566683013676,
+    "iou": 0.8357546396256059
+  },
+  "fast_fused_fp16": {
+    "ms_per_image": 4.384052187560883,
+    "iou": 0.8357657773901005
+  },
+  "speedup_percent": 116.82376083723915,
+  "iou_drop": -1.1137764494573155e-05
+}

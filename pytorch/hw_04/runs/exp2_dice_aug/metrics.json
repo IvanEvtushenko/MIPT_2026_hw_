@@ -1,0 +1,6 @@
+{
+  "name": "exp2_dice_aug",
+  "best_val_iou": 0.8391069431608283,
+  "best_epoch": 15,
+  "epochs": 15
+}
