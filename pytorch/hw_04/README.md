@@ -5,7 +5,7 @@
 По фото предсказывается бинарная маска птицы. Модель — U-Net: энкодер ResNet из `torchvision`, предобученный на ImageNet, декодер написан вручную и учится с нуля. Обучение идёт только на train.
 
 - Лучшая модель: `exp3_resnet50`, средний IoU на val **0,836** (1 406 изображений).
-- Веса: **[ссылка будет добавлена]**
+- Веса: [best.pt](https://github.com/IvanEvtushenko/MIPT_2026_hw_/releases/download/hw4-weights/best.pt), 125 МБ, релиз `hw4-weights` этого репозитория.
 - Фактический конфиг её обучения: [runs/exp3_resnet50/config.yaml](runs/exp3_resnet50/config.yaml). Он же сохранён внутри файла весов.
 - Отчёт: [report.md](report.md). Ответы на контрольные вопросы: [answers.md](answers.md).
 
@@ -57,7 +57,12 @@ Seed фиксирован (42). На RTX 3060 эксперименты зани�
 
 ## Оценка на val
 
-Скачать веса по ссылке выше и положить в `runs/exp3_resnet50/best.pt`.
+Скачать веса и положить в `runs/exp3_resnet50/best.pt`:
+
+```bash
+mkdir -p runs/exp3_resnet50
+wget -O runs/exp3_resnet50/best.pt https://github.com/IvanEvtushenko/MIPT_2026_hw_/releases/download/hw4-weights/best.pt
+```
 
 ```bash
 python evaluate.py --weights runs/exp3_resnet50/best.pt --data-root data --split val
