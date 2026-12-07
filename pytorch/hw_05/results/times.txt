@@ -1,0 +1,6 @@
+baseline_val 0 с: python3 run.py --model baseline --split val
+bert4rec_both 2 с: python3 run.py --model bert4rec --split both
+tiger_e3_val 484 с: env OMP_NUM_THREADS=6 python3 run.py --model tiger --seed 42 --epochs 3 --split val
+tiger_e6_val 857 с: env OMP_NUM_THREADS=6 python3 run.py --model tiger --seed 42 --epochs 6 --split val
+выбрано эпох: 6
+analysis_test 796 с: python3 analysis.py --epochs 6 --seed 42 --split test
